@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="images/whitelogo.png" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Gear Guard</title>
+</head>
+
+<body class="min-h-screen flex flex-col bg-[url('images/back1.jpg')] bg-cover bg-center bg-fixed text-white">
+
+    <!-- header section -->
+
+    <header class="flex flex-col items-center justify-center py-6 bg-black/40 backdrop-blur-md shadow-md">
+        <img src="images/whitelogo.png" class="w-20 md:w-24">
+        <p class="text-2xl md:text-3xl font-bold">Gear Guard</p>
+        <h1 class=" md:text-lg">Vehicle Maintenance Log</h1>
+
+    </header>
+
+    <!-- form section -->
+    <section class="flex justify-center py-6 px-4" id="showForm">
+        <form id="vehicleForm"
+            class="bg-black/40 backdrop-blur-md shadow-lg rounded-xl p-4 sm:p-6 w-full max-w-2xl grid grid-cols-1 md:grid-cols-2 gap-4">
+
+            <h2 class="text-xl md:col-span-2 font-bold text-center mb-2">Add Vehicle Record</h2>
+
+            <!-- Vehicle Type -->
+            <div>
+                <label class="block text-sm mb-1">Vehicle Type</label>
+                <select id="vehicleType" name="vehicleType"
+                    class="w-full p-2 rounded-md bg-black/30 text-sm focus:outline-none focus:ring-2 focus:ring-gray-400">
+                    <option class="bg-gray-800 text-white" disabled selected>Select Vehicle Type</option>
+                    <option value="2 Wheeler" class="bg-gray-800 text-white">2 Wheeler</option>
+                    <option value="4 Wheeler" class="bg-gray-800 text-white">4 Wheeler</option>
+                </select>
+            </div>
+
+            <!-- Vehicle Number -->
+            <div>
+                <label class="block text-sm mb-1">Vehicle Number</label>
+                <input type="text" placeholder="ex: MH49AB2509" id="vehicleNumber"
+                    class="w-full p-2 rounded-md bg-black/30 text-sm focus:outline-none focus:ring-2 focus:ring-gray-400">
+                <p id="vehicleError" class="text-red-500 text-xs mt-1 bg-black hidden">
+                    Invalid vehicle number format! Example: MH49AB2509
+                </p>
+            </div>
+
+            <!-- Owner Name -->
+            <div>
+                <label class="block text-sm mb-1">Owner Name</label>
+                <input type="text" id="ownerName" placeholder="Enter your name" autocomplete="off"
+                    class="w-full p-2 rounded-md bg-black/30 text-sm focus:outline-none focus:ring-2 focus:ring-gray-400">
+            </div>
+
+            <!-- Service Type -->
+            <div>
+                <label class="block text-sm mb-1">Service Type</label>
+                <select id="serviceType"
+                    class="w-full p-2 rounded-md bg-black/30 text-sm focus:outline-none focus:ring-2 focus:ring-gray-400">
+                    <option class="bg-gray-800 text-white" disabled selected>Select Service Type</option>
+                    <option value="Oil Change" class="bg-gray-800 text-white">Oil Change</option>
+                    <option value="Brake Service" class="bg-gray-800 text-white">Brake Service</option>
+                    <option value="Tire Replacement" class="bg-gray-800 text-white">Tire Replacement</option>
+                    <option value="General Service" class="bg-gray-800 text-white">General Service</option>
+                    <option value="Other" class="bg-gray-800 text-white">Other</option>
+                </select>
+            </div>
+
+            <!-- Service Date -->
+            <div>
+                <label class="block text-sm mb-1">Service Date</label>
+                <input type="date" id="serviceDate"
+                    class="w-full p-2 rounded-md bg-black/30 text-sm focus:outline-none focus:ring-2 focus:ring-gray-400 text-white">
+            </div>
+
+            <!-- Notes -->
+            <div class="md:col-span-2">
+                <label class="block text-sm mb-1">Notes/Remark</label>
+                <textarea rows="2" id="remark"
+                    class="w-full p-2 rounded-md bg-black/30 text-sm focus:outline-none focus:ring-2 focus:ring-gray-400"></textarea>
+            </div>
+
+            <!-- Button -->
+            <div class="md:col-span-2">
+                <button
+                    class="w-full bg-black text-white text-sm font-semibold py-2 rounded-full hover:bg-gray-200 hover:text-black transition duration-200"
+                    id="submitBtn">
+                    Add Record
+                </button>
+            </div>
+        </form>
+    </section>
+
+    <!-- record table section -->
+    <section class="flex justify-center px-4 py-8" id="showTable">
+        <div class="w-full max-w-md md:max-w-5xl">
+            <div class="w-full flex justify-end mb-3">
+                <input type="text" id="searchInput" placeholder="Search by Vehicle Number or Owner Name"
+                    class="focus:outline-none focus:ring-2 focus:ring-gray-400 text-sm bg-black/60 text-white p-2 rounded w-64"
+                    autocomplete="off" oninput="getAllRecords()">
+                <button
+                    class="focus:outline-none focus:ring-2 focus:ring-gray-400 text-sm bg-black/60 text-white p-2 rounded ml-4"
+                    onclick="SearchRecords()">
+                    <img class="w-[20px] h-[20px]" src="images/search.png">
+                </button>
+            </div>
+            <h1 class="text-2xl md:text-3xl font-bold bg-black/40 text-center mb-4">Maintenance Records</h1>
+            <div class="overflow-x-auto bg-white/10 backdrop-blur-md rounded-lg shadow-md">
+                <table id="recordTable" class="w-full border-collapse text-sm md:text-base">
+
+                    <thead class="bg-black/60 text-white text-center">
+                        <tr>
+                            <th class="p-3">Vehicle Type</th>
+                            <th class="p-3">Vehicle Number</th>
+                            <th class="p-3">Owner Name</th>
+                            <th class="p-3">Service Type</th>
+                            <th class="p-3">Service Date</th>
+                            <th class="p-3">Notes</th>
+                            <th class="p-3">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody" class="divide-y-2 divide-gray-600">
+                        <!-- Records  -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- footer section -->
+    <footer class="mt-auto py-6 text-center bg-black/40 backdrop-blur-md text-sm md:text-base">
+        <img src="images/whitelogo.png" class="w-12 md:w-16 mx-auto mb-2">
+        <p class="font-semibold">Gear Guard</p>
+        <p class="text-xs md:text-sm">© 2025 Gear Guard | All Rights Reserved</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
